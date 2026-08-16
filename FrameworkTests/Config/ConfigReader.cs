@@ -9,9 +9,10 @@ namespace FrameworkTests.Config
     
 
    static ConfigReader()
-    {
+    {       //var basePath = Directory.GetParent(AppContext.BaseDirectory).Parent.Parent.FullName;
             _config = new ConfigurationBuilder()
-                .AddJsonFile("settings.json")
+                //.SetBasePath(basePath)
+                .AddJsonFile("settings.json",optional : false,reloadOnChange: true)
                 .Build();
     }
 

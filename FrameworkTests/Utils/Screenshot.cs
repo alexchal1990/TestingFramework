@@ -1,4 +1,5 @@
 
+using FrameworkTests.Config;
 using Microsoft.Playwright;
 
 namespace FrameworkTests.Utils
@@ -17,7 +18,7 @@ namespace FrameworkTests.Utils
 
             await page.ScreenshotAsync(new PageScreenshotOptions
             {
-                Path = filepath,
+                Path  = filepath,
                 FullPage = true
             });
 

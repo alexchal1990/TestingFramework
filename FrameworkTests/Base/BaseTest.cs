@@ -2,6 +2,7 @@ using NUnit.Framework;
 using Microsoft.Playwright;
 using FrameworkTests.Config;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace FrameworkTests.Base
 {
@@ -61,17 +62,22 @@ namespace FrameworkTests.Base
     {
         bool enableReporting = bool.Parse(ConfigReader.Get("enableReporting"));
         bool enableTrace = bool.Parse(ConfigReader.Get("enabletrace"));
-        bool enableScreenshots = bool.Parse(ConfigReader.Get("enableScreensgots"));
+        bool enableScreenshots = bool.Parse(ConfigReader.Get("enableScreenshots"));
 
         //Only Report On Failure
 
-        if (enableTrace)
+        if (enableTrace )
             {
                 var tracePath = $"{ConfigReader.Get("tracePath")}/{TestContext.CurrentContext.Test.Name}.zip";
                 await Context.Tracing.StopAsync(new(){ Path = tracePath});
-                TestContext.AddTestAttachment(tracePath, " Playwright Trace");
+                TestContext.AddTestAttachment(tracePath, " Playwright Trace");    
             }
-
+        if (enableScreenshots)
+        {
+                var screenshotpath = $"{ConfigReader.Get("screenshotPath")}/{TestContext.CurrentContext.Test.Name}-failure.png";
+                await page.ScreenshotAsync(new PageScreenshotOptions{Path = screenshotpath});
+                TestContext.AddTestAttachment(screenshotpath,"Screenshot on Failure");
+            }       
 
         await Context.CloseAsync();
         await Browser.CloseAsync();

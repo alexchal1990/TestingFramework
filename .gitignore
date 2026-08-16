@@ -1,10 +1,10 @@
 bin/
 obj/
 playwright/
-screenshots/
+//screenshots/
 traces/
 .vscode/
 .DS_Store/
 .idea/
 TestResults/
-.playwright/Í
+.playwright/

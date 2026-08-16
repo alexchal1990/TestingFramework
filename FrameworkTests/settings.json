@@ -1,0 +1,12 @@
+{ "baseUrl":"https://www.google.com",
+   "timeout": 5000,
+   "browser":"chromium",
+   "headless":"false",
+   "enableReporting": true,
+   "enableScreenshots": true,
+   "enableTrace": true,
+   "screenshotPath": "Screenshots/",
+   "tracePath": "traces/"
+
+
+}
