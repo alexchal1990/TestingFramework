@@ -91,6 +91,54 @@ dotnet test
 
 📄 Example Page (ExamplePage.cs)
 
+using FrameworkTests.Utils;
+using Microsoft.Playwright;
+using Microsoft.VisualBasic;
+
+namespace FrameworkTests.Pages
+{
+    public class ExamplePage
+    {
+        private readonly IPage _page;
+
+        private readonly ElementHelpers _helpers;
+
+        public ExamplePage(IPage page)
+        {
+            _page = page;
+            _helpers = new ElementHelpers(page);  
+                   
+        }
+        //LOCATORS
+       
+        public async Task GotToexampleSite()
+        {
+         await _page.GotoAsync("example.com/login");
+        
+        }
+
+        public async Task ExampleEmail(string selector, string Selector)
+        {
+            await _helpers.Type(_page, selector,Selector);
+        }
+
+        public async Task FillExampleEmail(string email, string selector)
+        {
+            await _helpers.Type(_page, selector, email);
+        }
+
+        public async Task ClickExample(string selector)
+        {
+            
+            await _helpers.Click(_page,selector);
+        }
+    }
+}
+
+---
+
+Example Test
+
 using FrameworkTests.Base;
 using FrameworkTests.Pages;
 using FrameworkTests.Utils;
@@ -123,13 +171,11 @@ namespace FrameworkTests.Tests
             var emailValue = await page.InputValueAsync("#example-email");
             Assert.IsTrue(page.Url.Contains("example"));
 
-
-
-
         }
     }
 }
 
+---
 📸 Screenshots & Traces
 
 All output files are saved outside the bin/Debug/net8.0 directory:
