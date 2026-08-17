@@ -91,45 +91,44 @@ dotnet test
 
 📄 Example Page (ExamplePage.cs)
 
-public class ExamplePage : BasePage
+using FrameworkTests.Base;
+using FrameworkTests.Pages;
+using FrameworkTests.Utils;
+using Microsoft.Playwright;
+
+
+namespace FrameworkTests.Tests
 {
-    public ExamplePage(IPage page) : base(page) {}
-
-    public async Task GoToExampleSite()
+    public class HomeTests : BaseTest
     {
-        await Page.GotoAsync("https://example.com");
-    }
+        [Test]
+        [Category("E2E")]
+        public async Task Example_Test()
+        {
+            //CREATE PAGE OBJECT
 
-    public async Task ClickElement(string selector)
-    {
-        await Page.ClickAsync(selector);
-    }
+            var examplepage = new ExamplePage(page);
 
-    public async Task FillField(string selector, string text)
-    {
-        await Page.FillAsync(selector, text);
+            //NAVIGATE TO EXAMPLE PAGE
+
+            await examplepage.GotToexampleSite();
+
+            //CLCK EXAMPLE BUTTON
+            await examplepage.ClickExample("#example-button");
+
+            //FILL EXAMPLE EMAIL
+            await examplepage.FillExampleEmail("alexandros@gm.com", "#example-email");
+
+            //ASSERT EXAMPLE EMAIL VALUE
+            var emailValue = await page.InputValueAsync("#example-email");
+            Assert.IsTrue(page.Url.Contains("example"));
+
+
+
+
+        }
     }
 }
-
-
----
-
-🧪 Example Test (ExampleTest.cs)
-
-[Test]
-public async Task Example_Page_Works()
-{
-    var examplePage = new ExamplePage(Page);
-
-    await examplePage.GoToExampleSite();
-    await examplePage.ClickElement("text=More information");
-    await examplePage.FillField("#search", "playwright");
-
-    Assert.IsTrue(Page.Url.Contains("example"));
-}
-
-
----
 
 📸 Screenshots & Traces
 
