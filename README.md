@@ -21,14 +21,15 @@ Designed as a reusable template for any new UI automation project.
 📁 Folder Structure
 
 FrameworkTests/
-│
+│-- settings.json
+|
 ├── Base/
 │   ├── BaseTest.cs
 │   └── BasePage.cs
 │
 ├── Config/
 │   ├── ConfigReader.cs
-│   └── settings.json
+│   
 │
 ├── Core/
 │   ├── PlaywrightDriver.cs
